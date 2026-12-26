@@ -1,0 +1,36 @@
+services:
+- type: web
+  name: cloud-anomaly-api
+  runtime: python
+  region: oregon
+  plan: free
+  buildCommand: pip install -r requirements.txt
+  startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+  healthCheckPath: /api/v1/health
+  envVars:
+  - key: PYTHON_VERSION
+    value: 3.11.11
+  - key: DATABASE_URL
+    fromDatabase:
+      name: cloud-anomaly-db
+      property: connectionString
+- type: web
+  name: cloud-anomaly-dashboard
+  runtime: python
+  region: oregon
+  plan: free
+  buildCommand: pip install -r requirements.txt
+  startCommand: streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port
+    $PORT
+  envVars:
+  - key: PYTHON_VERSION
+    value: 3.11.11
+  - key: API_BASE_URL
+    sync: false
+databases:
+- name: cloud-anomaly-db
+  databaseName: cloud_anomaly
+  user: cloud_anomaly_user
+  region: oregon
+  plan: free
+  postgresMajorVersion: '16'
