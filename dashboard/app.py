@@ -81,8 +81,8 @@ for column, label in [
             title=f"{label} Usage Over Time",
             markers=True
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
 st.subheader("Recent Server Measurements")
-st.dataframe(data, use_container_width=True, hide_index=True)
+st.dataframe(data, width="stretch", hide_index=True)
 st.caption(f"Records displayed: {len(data)} | Auto-refresh: 10 seconds")
