@@ -5,7 +5,7 @@ import pandas as pd
 
 from api.schemas import ServerMetrics, PredictionResponse
 from api.database import (
-    get_db, init_db, check_database,
+    get_db, check_database,
     ServerMetric, PredictionRecord
 )
 from src.models.predict import AnomalyPredictor
@@ -25,11 +25,6 @@ def get_predictor():
                 detail="AI model is not trained."
             )
     return predictor
-
-
-@router.on_event("startup")
-def startup():
-    init_db()
 
 
 @router.get("/health")

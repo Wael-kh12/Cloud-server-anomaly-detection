@@ -1,6 +1,14 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
+from api.database import init_db
 from api.routes import router
-app = FastAPI(
+@asynccontextmanager
+async def lifespan(app):
+    init_db()
+    yield
+
+
+app = FastAPI(lifespan=lifespan,
     title="Cloud Server Anomaly Detection API",
     description="AI-powered server performance anomaly detection system",
     version="1.0.0"
